@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Tiro - Premium Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="app-title">
+                <div class="title-container">
+                    <span class="title-text">Tiro</span>
+                    <span class="title-icon">🔹</span>
+                    <div class="title-glow"></div>
+                </div>
+                <div class="subtitle">Premium Task Management</div>
+            </div>
+            <div class="header-controls">
+                <div class="quick-stats">
+                    <span class="quick-stat">
+                        <span class="stat-number" id="header-total">0</span>
+                        <span class="stat-text">Tasks</span>
+                    </span>
+                </div>
+                <button class="theme-toggle premium-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                    <div class="btn-ripple"></div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <div id="app" class="app-content">
+            <!-- Task List Column -->
+            <div class="task-section">
+                <div id="task-list" class="glass-panel premium-panel task-list" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <div class="panel-header">
+                        <h2 class="section-title">
+                            <span class="title-icon">📋</span>
+                            <span>Active Tasks</span>
+                            <div class="title-decoration"></div>
+                        </h2>
+                        <div class="header-actions">
+                            <button class="icon-btn" onclick="sortTasks()" title="Sort tasks">
+                                <span>⚡</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-stats premium-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Total Tasks</span>
+                                <span class="stat-value" id="total-tasks">0</span>
+                            </div>
+                            <div class="stat-progress">
+                                <div class="progress-bar" id="progress-bar"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✨</div>
+                            <div class="stat-content">
+                                <span class="stat-label">Completed</span>
+                                <span class="stat-value" id="completed-tasks">0</span>
+                            </div>
+                            <div class="completion-ring">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="circle" id="completion-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tasks-container">
+                        <ul id="tasks"></ul>
+                        <div class="task-list-footer">
+                            <div class="productivity-tip">
+                                <span class="tip-icon">💡</span>
+                                <span class="tip-text">Focus on high priority tasks first!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Task Column -->
+            <div class="input-section">
+                <div id="add-task" class="glass-panel premium-panel add-task-panel">
+                    <div class="panel-header">
+                        <h2 class="section-title">
+                            <span class="title-icon">✨</span>
+                            <span>Create Task</span>
+                            <div class="title-decoration"></div>
+                        </h2>
+                    </div>
+                    
+                    <form class="task-form" onsubmit="return false;">
+                        <div class="input-group floating-label">
+                            <input type="text" id="task-name" class="premium-input" placeholder=" " maxlength="100" required>
+                            <label for="task-name" class="input-label">Task Name</label>
+                            <div class="input-decoration"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">Priority Level</label>
+                            <div class="priority-selector">
+                                <input type="radio" name="priority" value="low" id="priority-low" checked>
+                                <label for="priority-low" class="priority-option priority-low-label">
+                                    <span class="priority-dot"></span>
+                                    <span class="priority-text">Low</span>
+                                    <span class="priority-desc">Normal tasks</span>
+                                </label>
+                                
+                                <input type="radio" name="priority" value="medium" id="priority-medium">
+                                <label for="priority-medium" class="priority-option priority-medium-label">
+                                    <span class="priority-dot"></span>
+                                    <span class="priority-text">Medium</span>
+                                    <span class="priority-desc">Important</span>
+                                </label>
+                                
+                                <input type="radio" name="priority" value="high" id="priority-high">
+                                <label for="priority-high" class="priority-option priority-high-label">
+                                    <span class="priority-dot"></span>
+                                    <span class="priority-text">High</span>
+                                    <span class="priority-desc">Urgent</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group floating-label">
+                            <input type="date" id="due-date" class="premium-input date-input">
+                            <label for="due-date" class="input-label">Due Date (Optional)</label>
+                            <div class="input-decoration"></div>
+                        </div>
+                        
+                        <button type="button" class="add-btn premium-cta" onclick="addTask()">
+                            <span class="btn-content">
+                                <span class="btn-icon">+</span>
+                                <span class="btn-text">Create Task</span>
+                            </span>
+                            <div class="btn-glow"></div>
+                            <div class="btn-ripple"></div>
+                        </button>
+                    </form>
+                    
+                    <div class="quick-actions">
+                        <button class="quick-btn" onclick="addQuickTask('Meeting prep')">
+                            <span>📅</span> Meeting
+                        </button>
+                        <button class="quick-btn" onclick="addQuickTask('Code review')">
+                            <span>💻</span> Review
+                        </button>
+                        <button class="quick-btn" onclick="addQuickTask('Follow up')">
+                            <span>📞</span> Follow-up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Modals -->
+    <div id="task-details-modal" class="modal premium-modal">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content glass-panel premium-panel">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span class="modal-icon">📝</span>
+                    Task Details
+                </h2>
+                <button class="modal-close premium-btn" onclick="closeModal()" aria-label="Close modal">
+                    <span>×</span>
+                    <div class="btn-ripple"></div>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="remove-task-modal" class="modal premium-modal">
+        <div class="modal-backdrop" onclick="closeRemoveModal()"></div>
+        <div class="modal-content glass-panel premium-panel">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span class="modal-icon">⚠️</span>
+                    Confirm Removal
+                </h2>
+                <button class="modal-close premium-btn" onclick="closeRemoveModal()" aria-label="Close modal">
+                    <span>×</span>
+                    <div class="btn-ripple"></div>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-content">
+                    <div class="warning-icon">🗑️</div>
+                    <p class="modal-text">Are you sure you want to remove this task? This action cannot be undone.</p>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary premium-btn" onclick="closeRemoveModal()">
+                        <span>Cancel</span>
+                        <div class="btn-ripple"></div>
+                    </button>
+                    <button class="btn-danger premium-btn" onclick="removeTaskConfirmed()">
+                        <span>Remove Task</span>
+                        <div class="btn-ripple"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+        </div>
+        <p class="loading-text">Loading your tasks...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
